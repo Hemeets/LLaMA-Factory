@@ -1,0 +1,73 @@
+### model
+model_name_or_path: /nfs-28002/LLM/public-models/Qwen/Qwen3-4B
+trust_remote_code: true
+
+### dataset
+dataset_dir: /nfs-28003/xuqidong/research_repo/llm/llm/LLaMA-Factory/data
+dataset: alpaca_zh_demo
+template: qwen3
+cutoff_len: 2048
+overwrite_cache: true
+preprocessing_num_workers: 16
+dataloader_num_workers: 4
+
+### output
+output_dir: /nfs-28003/xuqidong/models_file/llm_ckpt_2025/qwen3_sft_test
+overwrite_output_dir: true
+logging_steps: 1
+plot_loss: true
+save_only_model: true
+save_strategy: "epoch"
+report_to: tensorboard  # choices: [none, wandb, tensorboard, swanlab, mlflow]
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.01
+weight_decay: 0.0
+bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+
+### eval
+# eval_dataset: alpaca_en_demo
+# val_size: 0.1
+# per_device_eval_batch_size: 1
+# eval_strategy: steps
+# eval_steps: 500
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full
+# deepspeed: /nfs-153/xuqidong/workspace/nlp/LLaMA-Factory/examples/deepspeed/ds_z1_config.json  # choices: [ds_z0_config.json, ds_z2_config.json, ds_z3_config.json]
+# deepspeed: /nfs-153/xuqidong/workspace/nlp/LLaMA-Factory/examples/deepspeed/ds_z3_config.json  # choices: [ds_z0_config.json, ds_z2_config.json, ds_z3_config.json]
+deepspeed: 
+  fp16:
+    enabled: "auto"
+    loss_scale: 0
+    loss_scale_window: 1000
+    initial_scale_power: 16
+    hysteresis: 2
+    min_loss_scale: 1
+  bf16:
+    enabled: "auto"
+  gradient_accumulation_steps: "auto"
+  train_micro_batch_size_per_gpu: "auto"
+  train_batch_size: "auto"
+  gradient_clipping: "auto"
+  steps_per_print: 10
+  zero_optimization:
+    stage: 3
+    overlap_comm: true
+    contiguous_gradients: true
+    sub_group_size: 1000000000
+    reduce_bucket_size: "auto"
+    stage3_prefetch_bucket_size: "auto"
+    stage3_param_persistence_threshold: "auto"
+    stage3_max_live_parameters: 1000000000
+    stage3_max_reuse_distance: 1000000000
+    stage3_gather_16bit_weights_on_model_save: true

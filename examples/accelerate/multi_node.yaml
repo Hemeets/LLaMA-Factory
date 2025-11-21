@@ -1,0 +1,13 @@
+debug: false
+deepspeed_config:
+  deepspeed_multinode_launcher: standard
+distributed_type: DEEPSPEED
+downcast_bf16: 'no'
+main_process_port: 38222
+main_training_function: main
+rdzv_backend: c10d
+same_network: false
+tpu_env: []
+tpu_use_cluster: false
+tpu_use_sudo: false
+use_cpu: false
